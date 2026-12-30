@@ -1,19 +1,26 @@
 name: Build Nabd APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: read
+  actions: read
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "nabd (1).zip"
-      - name: Apply Compose font compatibility fix
-        run: |
-          sed -i '/@OptIn(ExperimentalTextApi::class)/d' nabd/app/src/main/java/com/nabd/MainActivity.kt
-          sed -i 's/, variationSettings = FontVariation.Settings(FontVariation.weight(it))//' nabd/app/src/main/java/com/nabd/MainActivity.kt
+      - name: Extract Android project
+        run: unzip -o Nabd-company-ready.zip -d .
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.9' }
-      - run: gradle -p nabd assembleDebug
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: nabd-apk, path: nabd/app/build/outputs/apk/debug/app-debug.apk }
+        with:
+          name: nabd-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
