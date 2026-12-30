@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o nabd.zip
+      - run: unzip -o "nabd (1).zip"
       - name: Apply Compose font compatibility fix
         run: |
           sed -i '/@OptIn(ExperimentalTextApi::class)/d' nabd/app/src/main/java/com/nabd/MainActivity.kt
