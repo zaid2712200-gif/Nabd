@@ -6,6 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o nabd.zip
+      - name: Apply Compose font compatibility fix
+        run: |
+          sed -i '/@OptIn(ExperimentalTextApi::class)/d' nabd/app/src/main/java/com/nabd/MainActivity.kt
+          sed -i 's/, variationSettings = FontVariation.Settings(FontVariation.weight(it))//' nabd/app/src/main/java/com/nabd/MainActivity.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
