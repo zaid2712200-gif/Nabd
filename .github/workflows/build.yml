@@ -10,6 +10,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract Android project
         run: unzip -o Nabd-company-ready.zip -d .
+      - name: Install animated voice stage
+        run: |
+          cp ui/NabdStage.kt app/src/main/java/com/nabd/NabdStage.kt
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/src/main/java/com/nabd/MainActivity.kt')
+          s = p.read_text()
+          s = s.replace('var settings by rememberSaveable { mutableStateOf(false) }', 'var settings by rememberSaveable { mutableStateOf(false) }\n                        var commands by rememberSaveable { mutableStateOf(false) }')
+          s = s.replace('if (settings) SettingsScreen() else Home()', 'if (settings) SettingsScreen() else if (commands) { TextButton(onClick = { commands = false }) { Text("العودة للواجهة") }; Home() } else NabdStage(onListen = { listen() }, onCommands = { commands = true })')
+          p.write_text(s)
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
