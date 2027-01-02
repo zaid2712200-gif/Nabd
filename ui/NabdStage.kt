@@ -28,8 +28,8 @@ fun NabdStage(onListen: () -> Unit, onCommands: () -> Unit) {
     val ice = Color(0xFFB7F4FF)
     val blue = Color(0xFF538BFF)
     val violet = Color(0xFFAE70FF)
-    Box(Modifier.fillMaxSize().background(Color(0xFF070A14))) {
-        Canvas(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxWidth().background(Color(0xFF070A14))) {
+        Canvas(Modifier.matchParentSize()) {
             val c = Offset(size.width * .5f, size.height * .38f)
             val radius = size.width * .75f
             drawCircle(Brush.radialGradient(listOf(Color(0x55422A91), Color(0x2218336A), Color.Transparent), c, radius), radius, c)
@@ -40,7 +40,7 @@ fun NabdStage(onListen: () -> Unit, onCommands: () -> Unit) {
                 drawCircle(ice.copy(alpha = a), (1 + i % 3).dp.toPx() * .5f, Offset(x,y))
             }
         }
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).background(ice, CircleShape))
                 Spacer(Modifier.width(8.dp))
